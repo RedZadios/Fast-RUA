@@ -14,7 +14,9 @@
     @media (min-width: 540px) { .groups { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 800px) { .groups { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }
     section { scroll-margin-top: 6rem; }
-    #group-4 h2 { color: #14734f; }
+    #group-5 { grid-column: 1 / -1; }
+    #group-5 h2 { color: #14734f; }
+    #group-5 img { width: min(100%, 260px); }
     h2 { font-size: 1.2rem; margin: 0; }
     p { margin: .35rem 0; color: #52606c; }
     img { display: block; width: min(100%, 220px); height: auto; margin: 0 auto; }
@@ -26,10 +28,15 @@
   <main>
     <h1>Fast-RUA 微信交流群</h1>
     <div class="groups">
+      <section id="group-5">
+        <h2>五群 · 扫码加入</h2>
+        <p>欢迎加入五群交流提问，点击二维码可查看原图。</p>
+        <a href="./group-5.jpg?v=9b6f150d"><img src="./group-5.jpg?v=9b6f150d" alt="Fast-RUA 交流群（五群）入群二维码，点击查看原图" width="1050" height="1566"></a>
+      </section>
       <section id="group-4">
-        <h2>四群 · 扫码加入</h2>
-        <p>可以扫码加入四群交流提问。</p>
-        <a href="./group-4.jpg?v=12077c0d"><img src="./group-4.jpg?v=12077c0d" alt="Fast-RUA 交流群（四群）入群二维码，点击查看原图" width="966" height="1539"></a>
+        <h2>四群 · 已满</h2>
+        <p>请扫码加入<a href="#group-5">五群</a>。</p>
+        <img src="./group-4.jpg?v=12077c0d" alt="Fast-RUA 交流群（四群）的微信二维码，群已满" width="966" height="1539">
       </section>
       <section id="group-3">
         <h2>三群 · 仅限邀请</h2>
