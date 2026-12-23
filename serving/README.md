@@ -33,3 +33,16 @@ CUDA_VISIBLE_DEVICES=0 TP_SIZE=1 SPEC_METHOD=dflash DFLASH_TUNING=auto \
 MAX_MODEL_LEN=32768 MAX_NUM_SEQS=1 MAX_NEW_TOKENS=512 MAX_IMAGES=12 GPU_MEM_UTIL=0.70 \
 bash serving/serve_vllm.sh --mm-processor-cache-gb 4
 ```
+
+### Measured latency on DGX Spark
+
+In a separate offline LIBERO replay with the configuration above, enabling
+DFlash2 (K=7) with prefix caching reduced mean time to a complete, validated
+Python tool call from **24.33 s to 8.97 s (2.71×, 63.1% lower latency)**.
+The baseline used standard autoregressive decoding with prefix caching. Both
+arms used the same BF16 checkpoint, 39 identical image/text requests, one
+request at a time, and three runs per arm. The mean is over per-request
+medians. All 117 requests per arm produced valid tool calls. The 37 turns
+with equal generated token counts still showed a 2.67× speedup.
+This is a measurement of enabling DFlash2 on this setup. The `auto` option
+exposes the compatible settings in the launcher.
