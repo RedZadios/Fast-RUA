@@ -14,3 +14,22 @@ Provides local OpenAI-compatible serving for `Qwen3.8-27B` checkpoints with **DF
 - **Simulation benchmarks (default in `examples/eval/`)**: `TEMPERATURE=1.0`, `TOP_P=0.95` (matches `src/fast_rua/configs/embodied.yaml`).
 - **Real-robot FR3 deployment (default in `examples/eval/eval_franka_real.sh`)**: `TEMPERATURE=0.35`, `TOP_P=0.9` (avoids repetitive loops when recovering from joint limits on long-horizon tasks such as Tower of Hanoi; set `TEMPERATURE=0.0 TOP_P=1.0` for greedy debugging).
 - **Context budget**: setting `max_tokens=2048`–`4096` prevents very long multi-turn trajectories (~100 turns) from exceeding the context window.
+
+## DFlash2 on a single DGX Spark
+
+If your DFlash2-capable vLLM build rejects `--mamba-cache-mode align`, set
+`DFLASH_TUNING=auto` for `serve_vllm.sh`. This delegates cache layout,
+checkpoint loading and CUDA graph tuning to vLLM. DFlash2, prefix caching and
+chunked prefill remain enabled. The default, `DFLASH_TUNING=preset`, keeps the
+existing tuning options.
+
+The following configuration was verified with the BF16 Fast-RUA-27B-RL
+checkpoint on one GB10 using vLLM `0.1.dev26393+gf247de72b`:
+
+```bash
+MODEL_PATH=/path/to/Fast-RUA-27B-RL \
+DRAFT_MODEL=/path/to/Qwen3.8-27B-DFlash2 \
+CUDA_VISIBLE_DEVICES=0 TP_SIZE=1 SPEC_METHOD=dflash DFLASH_TUNING=auto \
+MAX_MODEL_LEN=32768 MAX_NUM_SEQS=1 MAX_NEW_TOKENS=512 MAX_IMAGES=12 GPU_MEM_UTIL=0.70 \
+bash serving/serve_vllm.sh --mm-processor-cache-gb 4
+```
